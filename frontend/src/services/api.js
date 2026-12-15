@@ -1,7 +1,10 @@
-const API_ORIGIN =
-  import.meta.env.VITE_API_ORIGIN || "http://127.0.0.1:5000";
+const API_ORIGIN = import.meta.env.VITE_API_ORIGIN?.replace(/\/+$/, "");
 
 export async function predictFlower(imageFile) {
+  if (!API_ORIGIN) {
+    throw new Error("VITE_API_ORIGIN is not set. Configure it and restart the frontend.");
+  }
+
   const formData = new FormData();
   formData.append("image", imageFile);
 

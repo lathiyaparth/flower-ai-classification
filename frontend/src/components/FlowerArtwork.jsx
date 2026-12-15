@@ -47,6 +47,10 @@ export default function FlowerArtwork() {
         <path d="M334 95L339 108L352 113L339 118L334 131L329 118L316 113L329 108L334 95Z" fill="#D7AA61" />
         <path d="M139 245L142 253L150 256L142 259L139 267L136 259L128 256L136 253L139 245Z" fill="#D7AA61" />
       </svg>
+      <figure className="hero-photo-card">
+        <img src="/sunflower-hero.jpg" alt="Sunflowers blooming in a garden" />
+        <figcaption><span>FIELD NOTE 05</span><strong>Sunflower</strong></figcaption>
+      </figure>
       <div className="artwork-note note-bottom"><span className="note-flower">✿</span><span><strong>5 blooms</strong><small>in our little field guide</small></span></div>
     </div>
   );

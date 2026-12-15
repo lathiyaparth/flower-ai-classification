@@ -51,30 +51,50 @@ flower-ai/
 
 ## Requirements
 
-- Python 3.9–3.12
+- Python 3.9–3.12 (Python 3.11 is recommended; Python 3.13+ is not supported by the pinned TensorFlow version.)
 - Node.js 18 or newer and npm
 
 ## Run locally
 
-Start the backend from a PowerShell terminal:
+Run these commands in PowerShell, starting from the `flower-ai` project root.
+
+### First-time setup
+
+Set up the backend environment:
 
 ```powershell
-cd backend
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python app.py
+cd .\backend
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-The API listens at `http://127.0.0.1:5000`. Open another terminal for the frontend:
+In a second terminal, install the frontend dependencies:
 
 ```powershell
-cd frontend
+cd .\frontend
+Copy-Item .env.example .env.local
 npm.cmd install
+```
+
+### Start the app
+
+In the first terminal, start the backend:
+
+```powershell
+cd .\backend
+.\.venv\Scripts\python.exe app.py
+```
+
+The API listens at `http://127.0.0.1:5000`.
+
+In the second terminal, start the frontend:
+
+```powershell
+cd .\frontend
 npm.cmd run dev
 ```
 
-Open the Vite URL printed in the terminal (normally `http://127.0.0.1:5173`).
+Open the Vite URL printed in the terminal (normally `http://127.0.0.1:5173`). Keep both terminals open while using the app; press `Ctrl+C` in each terminal to stop its server.
 
 ## API
 
